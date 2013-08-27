@@ -1,7 +1,7 @@
 # Connecting the OLED128
 
 See the
-[OLED128 QuickStart Guide](http://freetronics.com/oled128-quickstart-guide)   
+[OLED128 QuickStart Guide](http://freetronics.com/pages/oled128-quickstart-guide)   
 for information on physically connecting the OLED128 and installing
 the FTOLED library.
 

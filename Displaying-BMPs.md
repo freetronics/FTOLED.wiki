@@ -66,7 +66,7 @@ Add any resizing arguments at the beginning of the command line, after the input
 
 After you have your BMP file in an appropriate format, the easiest way to display it is to load it on an SD card and insert that into the OLED128's SD card slot.
 
-You will need to have the additional SD card wires connected to the Arduino, as shown in the [quickstart guide](http://freetronics.com/oled128-quickstart-guide).
+You will need to have the additional SD card wires connected to the Arduino, as shown in the [quickstart guide](http://freetronics.com/pages/oled128-quickstart-guide).
 
 For an example of this technique, take a look at the example sketches `demo_logo` (loading a single BMP) or `flames` (loading a sequence of animation frames as BMPs.)
 
