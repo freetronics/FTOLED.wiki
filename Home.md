@@ -1,12 +1,24 @@
-# Contents
+[FTOLED](https://github.com/freetronics/FTOLED) is an Arduino library
+for easy graphics support using the
+[Freetronics OLED128](http://freetronics.com/oled128) display module.
 
-* [Using FTOLED (concepts, drawing operations)](Using-FTOLED)
-* [Displaying Bitmap images](Displaying-BMPs)
-* [Displaying Text](Displaying-Text)
-* [Function Reference](Function-Reference)
+See the
+[OLED128 QuickStart Guide](http://freetronics.com/oled128-quickstart-guide)
+for first steps with the OLED128 module.
 
-![all_drawing_operations example]([[wiki/images/oled-7.jpg]])
+# Wiki Contents
 
-![All Fonts example]([[wiki/images/oled-8.jpg]])
+* [Using FTOLED (concepts, drawing operations)](wiki/Using-FTOLED)
+* [Displaying Bitmap images](wiki/Displaying-BMPs)
+* [Displaying Text](wiki/Displaying-Text)
+* [Function Reference](wiki/Function-Reference)
 
-![Still from stripchart example]([[wiki/images/oled-9.jpg]])
+# Some Photos
+
+These are all example sketches that you can find in the Arduino IDE under File -> Examples -> FTOLED (after [installing the library](http://freetronics.com/oled128-quickstart-guide).)
+
+![all_drawing_operations example](wiki/images/oled128-7.jpg)
+
+![All Fonts example](wiki/images/oled128-8.jpg)
+
+![Still from stripchart example](wiki/images/oled128-9.jpg)

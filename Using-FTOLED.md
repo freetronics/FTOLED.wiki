@@ -6,8 +6,9 @@ for information on physically connecting the OLED128 and installing
 the FTOLED library.
 
 Before you try and follow the rest of this guide, try uploading and
-running at least one of the example sketches as described in the
-Quickstart guide.
+running some of the example sketches as described in the Quickstart
+guide. This will confirm the hardware is working correctly, and also
+give you a feel for how the OLED128 module works.
 
 # Including, defining and Initialising the Display
 
@@ -43,7 +44,7 @@ OLED128 as shown in the Quick Start guide, but you can use any pins
 you like.
 
 Now you have an OLED instance defined, the last step is to initialise
-it as part of your setup() method. This sends commands commands to the
+it as part of your setup() method. This sends commands to the
 OLED128 to set it up for normal operation, and activates the internal
 circuitry that drives the screen. The intitialisation command is
 `oled.begin()`
@@ -54,7 +55,7 @@ circuitry that drives the screen. The intitialisation command is
     }
 
 (Of course if you named your OLED instance `fred`, it'd be
-`fred.begin()` here instead.
+`fred.begin()` here instead.)
 
 Here's a minimal sketch that just includes, defines and initialises
 the OLED display but doesn't do anything:
@@ -77,7 +78,7 @@ the OLED display but doesn't do anything:
         // Our display named 'oled' is ready for use here
     }
 
-`Pro Tip`: An easy way to get started is to just open one of the
+*Pro Tip*: An easy way to get started is to just open one of the
 FTOLED example sketches, then "Save As..." and start editing it to
 make it your own!
 
@@ -119,30 +120,35 @@ You can look at the above links to see what colours are available, or
 here's a full list:
 
     ALICEBLUE, ANTIQUEWHITE, AQUAMARINE, AZURE, BEIGE, BISQUE, BLACK,
-BLANCHEDALMOND, BLUE, BLUEVIOLET, BROWN, BURLYWOOD, CADETBLUE,
-CHARTREUSE, CHOCOLATE, CORAL, CORNFLOWERBLUE, CORNSILK, CYAN,
-DARKBLUE, DARKCYAN, DARKGOLDENROD, DARKGRAY, DARKGREEN, DARKGREY,
-DARKKHAKI, DARKMAGENTA, DARKOLIVEGREEN, DARKORANGE, DARKORCHID,
-DARKRED, DARKSALMON, DARKSEAGREEN, DARKSLATEBLUE, DARKSLATEGRAY,
-DARKSLATEGREY, DARKTURQUOISE, DARKVIOLET, DEEPPINK, DEEPSKYBLUE,
-DIMGRAY, DIMGREY, DODGERBLUE, FIREBRICK, FLORALWHITE, FORESTGREEN,
-GAINSBORO, GHOSTWHITE, GOLD, GOLDENROD, GRAY, GREEN, GREENYELLOW,
-GREY, HONEYDEW, HOTPINK, INDIANRED, IVORY, KHAKI, LAVENDER,
-LAVENDERBLUSH, LAWNGREEN, LEMONCHIFFON, LIGHTBLUE, LIGHTCORAL,
-LIGHTCYAN, LIGHTGOLDENROD, LIGHTGOLDENRODYELLOW, LIGHTGRAY,
-LIGHTGREEN, LIGHTGREY, LIGHTPINK, LIGHTSALMON, LIGHTSEAGREEN,
-LIGHTSKYBLUE, LIGHTSLATEBLUE, LIGHTSLATEGRAY, LIGHTSLATEGREY,
-LIGHTSTEELBLUE, LIGHTYELLOW, LIMEGREEN, LINEN, MAGENTA, MAROON,
-MEDIUMAQUAMARINE, MEDIUMBLUE, MEDIUMORCHID, MEDIUMPURPLE,
-MEDIUMSEAGREEN, MEDIUMSLATEBLUE, MEDIUMSPRINGGREEN, MEDIUMTURQUOISE,
-MEDIUMVIOLETRED, MIDNIGHTBLUE, MINTCREAM, MISTYROSE, MOCCASIN,
-NAVAJOWHITE, NAVY, NAVYBLUE, OLDLACE, OLIVEDRAB, ORANGE, ORANGERED,
-ORCHID, PALEGOLDENROD, PALEGREEN, PALETURQUOISE, PALEVIOLETRED,
-PAPAYAWHIP, PEACHPUFF, PERU, PLUM, POWDERBLUE, PURPLE, RED, ROSYBROWN,
-ROYALBLUE, SADDLEBROWN, SALMON, SANDYBROWN, SEAGREEN, SEASHELL,
-SIENNA, SKYBLUE, SLATEBLUE, SLATEGRAY, SLATEGREY, SNOW, SPRINGGREEN,
-STEELBLUE, TAN, THISTLE, TOMATO, TURQUOISE, VIOLET, VIOLETRED, WHEAT,
-WHITE, WHITESMOKE, YELLOW, YELLOWGREEN.
+    BLANCHEDALMOND, BLUE, BLUEVIOLET, BROWN, BURLYWOOD, CADETBLUE,
+    CHARTREUSE, CHOCOLATE, CORAL, CORNFLOWERBLUE, CORNSILK, CYAN,
+    DARKBLUE, DARKCYAN, DARKGOLDENROD, DARKGRAY, DARKGREEN, DARKGREY,
+    DARKKHAKI, DARKMAGENTA, DARKOLIVEGREEN, DARKORANGE, DARKORCHID,
+    DARKRED, DARKSALMON, DARKSEAGREEN, DARKSLATEBLUE, DARKSLATEGRAY,
+    DARKSLATEGREY, DARKTURQUOISE, DARKVIOLET, DEEPPINK, DEEPSKYBLUE,
+    DIMGRAY, DIMGREY, DODGERBLUE, FIREBRICK, FLORALWHITE, FORESTGREEN,
+    GAINSBORO, GHOSTWHITE, GOLD, GOLDENROD, GRAY, GREEN, GREENYELLOW,
+    GREY, HONEYDEW, HOTPINK, INDIANRED, IVORY, KHAKI, LAVENDER,
+    LAVENDERBLUSH, LAWNGREEN, LEMONCHIFFON, LIGHTBLUE, LIGHTCORAL,
+    LIGHTCYAN, LIGHTGOLDENROD, LIGHTGOLDENRODYELLOW, LIGHTGRAY,
+    LIGHTGREEN, LIGHTGREY, LIGHTPINK, LIGHTSALMON, LIGHTSEAGREEN,
+    LIGHTSKYBLUE, LIGHTSLATEBLUE, LIGHTSLATEGRAY, LIGHTSLATEGREY,
+    LIGHTSTEELBLUE, LIGHTYELLOW, LIMEGREEN, LINEN, MAGENTA, MAROON,
+    MEDIUMAQUAMARINE, MEDIUMBLUE, MEDIUMORCHID, MEDIUMPURPLE,
+    MEDIUMSEAGREEN, MEDIUMSLATEBLUE, MEDIUMSPRINGGREEN,
+MEDIUMTURQUOISE,
+    MEDIUMVIOLETRED, MIDNIGHTBLUE, MINTCREAM, MISTYROSE, MOCCASIN,
+    NAVAJOWHITE, NAVY, NAVYBLUE, OLDLACE, OLIVEDRAB, ORANGE,
+ORANGERED,
+    ORCHID, PALEGOLDENROD, PALEGREEN, PALETURQUOISE, PALEVIOLETRED,
+    PAPAYAWHIP, PEACHPUFF, PERU, PLUM, POWDERBLUE, PURPLE, RED,
+ROSYBROWN,
+    ROYALBLUE, SADDLEBROWN, SALMON, SANDYBROWN, SEAGREEN, SEASHELL,
+    SIENNA, SKYBLUE, SLATEBLUE, SLATEGRAY, SLATEGREY, SNOW,
+SPRINGGREEN,
+    STEELBLUE, TAN, THISTLE, TOMATO, TURQUOISE, VIOLET, VIOLETRED,
+WHEAT,
+    WHITE, WHITESMOKE, YELLOW, YELLOWGREEN.
 
 # Custom Colours
 
@@ -153,7 +159,7 @@ American!)
     const Colour FAVOURITE_GREEN = { 11, 60, 3 };
 
 The three numbers in the curly braces are the red intensity (range
-0-31, green intensity (range 0-63) and blue intensity (range 0-31.)
+0-31), green intensity (range 0-63) and blue intensity (range 0-31.)
 The curly braces are shortcuts for filling in the fields of the
 structure, but you can also have colours stored in variables like
 this:

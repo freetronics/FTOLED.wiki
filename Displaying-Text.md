@@ -1,7 +1,7 @@
 This is a guide to displaying text on the OLED128 display using the
 FTOLED library.
 
-![All Fonts example]([[images/oled-8.jpg]])
+![All Fonts example](images/oled128-8.jpg)
 
 There are two ways to display text - the simple way (`drawString`
 method), and the more powerful way (`OLED_TextBox`).
@@ -64,7 +64,7 @@ display multiline messages. The X & Y coordinates for the top line:
 
     oled.drawString(0, 64, "First Line.\nSecond Line.", WHITE, BLACK);
 
-See the "fonts_demo" example for some more complete examples of
+See the `fonts_demo` example for some more complete examples of
 drawString() in action.
 
 
@@ -93,8 +93,8 @@ If a string in the `OLED_TextBox` reaches the end of the line, it will
 wrap to the new line. If the `OLED_TextBox` fills up, it will scroll
 line by line like a console.
 
-See the examples `lorem_ipsum` and `stripchart` for some usages of
-`OLED_TextBox`.
+See the examples `lorem_ipsum`, `countdown` and `stripchart` for some
+usages of `OLED_TextBox`.
 
 ## Defining an OLED_TextBox
 

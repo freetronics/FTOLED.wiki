@@ -11,7 +11,7 @@ The OLED class defines the following methods:
 
     OLED(byte pin_ncs, byte pin_dc, byte pin_reset)
 
-The constructor requires submission of the pin numbers for the CS, DC and Reset pins (all user configurable.)
+The constructor provides the pin numbers for the CS, DC and Reset pins (all user configurable.)
 
 The OLED display should be declared as a global variable in the sketch, and these constructor arguments should be provided in the same place. ie:
 
@@ -27,7 +27,7 @@ The OLED display should be declared as a global variable in the sketch, and thes
 
 The begin() method must be called to initialise the display before using it. You would usually call this from your sketch's setup() method.
 
-Calling this method again will reset the display.
+Calling this method again (not recommended) will reset the display.
 
 ## Drawing Methods
 
@@ -39,10 +39,13 @@ Set the colour of a single pixel at coordinates (x,y).
 
 Fills the screen with a single colour.
 
+### Lines
 
      drawLine( int x1, int y1, int x2, int y2, Colour colour );
 
-Draw a line, one pixel wide, from `(x1,y1)` to `(x2,y2)` in the chosen colour.
+Draw a line, one pixel wide, from coordinates `(x1,y1)` to `(x2,y2)` in the chosen colour.
+
+### Boxes (Rectangles)
 
      drawBox( int x1, int y1, int x2, int y2, int edgeWidth, Colour colour);
 
@@ -58,6 +61,8 @@ For example, to draw a red box that takes up 3/4 of the screen:
     oled.drawFilledBox(32,32,96,96,RED);
 
 The second form of this function optionally draws separate coloured lines around the edges of the box, `edgeWidth` pixels wide in `edgeColour`.
+
+### Circles
 
     drawCircle( int xCenter, int yCenter, int radius, Colour colour)
 
@@ -107,7 +112,7 @@ See the [Displaying BMPs](Displaying-BMPs) page for details on using these funct
 
 The SSD1351 controller in the OLED128 supports user-programmable pixel intensities via the "grayscale table". The "grayscale table" also determines gamma.
 
-FTOLED supports three default grayscale table levels:
+FTOLED supports three default pixel intensity levels:
 
     setDefaultGrayscaleTable();
     setBrightGrayscaleTable();
@@ -115,11 +120,13 @@ FTOLED supports three default grayscale table levels:
 
 Calling `setBrightGrayscaleTable()` or `setDimGrayscaleTable()` will result in a display that is slightly brighter or somewhat dimmer than the default.
 
-It is also possible to set a totally custom greyscale table:
+### Custom Grayscale Table
+
+It is also possible to set a totally custom greyscale table. This is a feature for advanced users only:
 
     setGrayscaleTable_P(const byte *table);
 
-This is a feature for advanced users only. "table" must be address of a PROGMEM table holding 64 grayscale level values (GS0..GS63), which must be strictly incrementing (see section 8.8 in the datasheet.) Values in the table can have values 0-180. See the SSD1351 controller datasheet for more details.
+"table" must be the address of a PROGMEM table holding 64 grayscale level values (GS0..GS63), which must be strictly incrementing. Values in the table can have values 0-180. See the SSD1351 controller datasheet, especially section 8.8, for more details.
 
 ## Clearing The Screen
 
