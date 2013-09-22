@@ -64,6 +64,12 @@ display multiline messages. The X & Y coordinates for the top line:
 
     oled.drawString(0, 64, "First Line.\nSecond Line.", WHITE, BLACK);
 
+You can also use the [Arduino String object](http://arduino.cc/en/Reference/StringObject) with `drawString()` to display more complex dynamic messages, instead of just simple character array strings. For example:
+
+    String message = "Analog 0 = ";
+    message += analogRead(0);
+    oled.drawString(0, 0, message, WHITE, BLACK);
+
 See the `fonts_demo` example for some more complete examples of
 drawString() in action.
 
