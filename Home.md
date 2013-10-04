@@ -4,10 +4,9 @@ for easy graphics support using the
 
 See the
 [OLED128 QuickStart Guide](http://freetronics.com/pages/oled128-quickstart-guide)
-for first steps with the OLED128 module.
+for first steps with the OLED128 module and installing the FTOLED library.
 
 # Wiki Contents
-
 * [Using FTOLED (concepts, drawing operations)](wiki/Using-FTOLED)
 * [Displaying Bitmap images](wiki/Displaying-BMPs)
 * [Displaying Text](wiki/Displaying-Text)
