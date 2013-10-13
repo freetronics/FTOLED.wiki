@@ -169,17 +169,12 @@ displaying values in the same places inside the text box, and you want
 flicker-free updates.
 
     while(1) {
-      text.print(analogRead(0), DEC);
-      text.print("   ");
+      text.println(analogRead(0), DEC);
       delay(100);
       text.reset();
     }
 
-(Note the printing of blank spaces `"   "` above. This is a useful
-trick if you're overwriting the same space with text that might
-sometimes be a different width to the text that was there before.
-Padding the line with blanks overwrites any leftovers from the
-previous value.)
+(If you're using `reset()` then it is important that you end the last line you print with a newline, ie via the `println()` method shown above rather than `print()`. This ensures that even if you overwrite a previous line that was longer than the current line, there aren't any leftover pixels left sticking out the end!)
 
 ## Multiple Colours
 
