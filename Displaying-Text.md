@@ -64,6 +64,27 @@ display multiline messages. The X & Y coordinates for the top line:
 
     oled.drawString(0, 64, "First Line.\nSecond Line.", WHITE, BLACK);
 
+## Printing Static Strings
+
+If your string doesn't change, you can use the `F()` macro to store it in flash instead of RAM. This can be important as RAM is limited on many boards.
+
+Instead of writing like this:
+
+    oled.drawString(0, 64, "First Line.\nSecond Line.", WHITE, BLACK);
+
+Wrap the string in the `F()` macro, like this:
+
+    oled.drawString(0, 64, F("First Line.\nSecond Line."), WHITE, BLACK);
+
+Voila - stored in flash and saving precious RAM!
+
+**Advanced user tip**: There is also a `drawString_P` function which takes a pointer to [PROGMEM](http://www.arduino.cc/en/Reference/PROGMEM) directly, similar to the _P in avrlibc.
+
+Use of the `F()` macro is only important on AVR-based boards. ARM-based boards (ie Arduino Due) do not need this macro.
+
+
+## Printing Dynamic Strings
+
 You can also use the [Arduino String object](http://arduino.cc/en/Reference/StringObject) with `drawString()` to display more complex dynamic messages, instead of just simple character array strings. For example:
 
     String message = "Analog 0 = ";
