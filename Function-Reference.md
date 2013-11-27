@@ -144,6 +144,35 @@ You can call `setDisplayOn(false)` to put the display output off, and `setDispla
 
 This method uses less power than simply setting the screen to all-black, and it also preserves whatever is on the display.
 
+## Setting Orientation
+
+    void setOrientation(OLED_Orientation orientation)
+
+    enum OLED_Orientation {
+        ROTATE_0 = 0,
+        ROTATE_90 = 1,
+        ROTATE_180 = 2,
+        ROTATE_270 = 3
+    };
+
+The OLED display defaults to a default orientation (*ROTATE_0*), which has the top of the display level with the rear connector (as shown in all drawings of the OLED128 module.) It is also possible to rotate the display in 90 degree clockwise steps, by calling `setOrientation()` with the *ROTATE_90*, *ROTATE_180* or *ROTATE_270* values.
+
+It is recommended you set the orientation immediately after calling `oled.begin()`. For example, to rotate 180 degrees (upside down):
+
+    void setup()
+    {
+        oled.begin();
+        oled.setOrientation(ROTATE_180);
+    }
+
+There is no performance overhead from using a non-default rotation (the rotations are mostly handled by the display controller.)
+
+### Changing Orientation at runtime
+
+You can change orientations after the screen is already displaying an image, but it's recommended that you call `clearScreen()` or `fillScreen()` to blank the screen immediately after changing orientation, then redraw.
+
+If you're changing orientations by 180 degrees (ie *ROTATE_0* to/from *ROTATE_180* or *ROTATE_90* to/from *ROTATE_270*) then it is actually possible to retain what is currently on the screen (rotated to match the new orientation), rather than having to redraw it. However the new rotation won't take effect until you update at least one pixel on the screen.
+
 ## Special Display Modes
 
      setDisplayMode(OLED_Display_Mode mode)
