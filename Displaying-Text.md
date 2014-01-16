@@ -194,5 +194,4 @@ text box scrolls.
 
 # Defining New Fonts
 
-It is possible to define new fonts for use, by using the tool [GLCD
-Font Creator by MikroElectronika](http://www.mikroe.com/glcd-font-creator/).
+It is possible to define new fonts for use, by using the Java-based tool [GLCDFontCreator2](http://code.google.com/p/glcd-arduino/downloads/detail?name=GLCDFontCreator2.zip).
