@@ -94,6 +94,19 @@ You can also use the [Arduino String object](http://arduino.cc/en/Reference/Stri
 See the `fonts_demo` example for some more complete examples of
 drawString() in action.
 
+## Testing String Width
+
+You can test the width of a string by using the `stringWidth()` function:
+
+    String message = "Analog 0 = ";
+    message += analogRead(0);
+    unsigned int width = oled.stringWidth(message);
+
+Or the width of a single character by using the `charWidth()` function:
+
+    unsigned int width = oled.charWidth(message[0]);
+
+The `stringWidth()` function will only correctly return the width of single line strings that don't contain newlines. Strings with embedded newline characters will return the string's total width, ignoring the newlines.
 
 # Powerful Way - OLED_TextBox
 
