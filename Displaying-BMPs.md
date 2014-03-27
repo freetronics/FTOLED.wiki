@@ -30,7 +30,7 @@ If you use Windows, the "Paint" program can save images as suitable BMP files. A
 
 * For 8bpp images, select Image -> Mode -> Indexed to convert the image to 8bpp, then File -> Export As and choose a BMP file extension.
 
-* For 16bpp images, choose File -> Export As and then choose any of the "Advanced Options" choices as shown under "16 bit" or "24 bit" headings (it's suggested you choose "R6 G5 B6" as shown, as this matches the FTOLED output settings.) 
+* For 16bpp images, choose File -> Export As and then choose any of the "Advanced Options" choices as shown under "16 bit" or "24 bit" headings (it's suggested you choose "R5 G6 B5" as shown, as this matches the FTOLED output settings.) 
 
 ![GIMP Bitmap Advanced Options Dialog](images/GIMP_bmp_options.png)
 
