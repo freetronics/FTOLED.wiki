@@ -208,3 +208,10 @@ text box scrolls.
 # Defining New Fonts
 
 It is possible to define new fonts for use, by using the Java-based tool [GLCDFontCreator2](http://code.google.com/p/glcd-arduino/downloads/detail?name=GLCDFontCreator2.zip).
+
+*When creating variable width fonts*, the number specified in the
+"Width" field of the "New Font" dialog doesn't usually mean anything
+(as each glyph has its own individual width.) However in FTOLED this
+value is used for the width (in pixels) of a space character ' '.
+There is no reason to include a glyph for the space character ' '
+in the font itself.
