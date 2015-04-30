@@ -181,12 +181,12 @@ libraries define the same colour names, look for the `#include
 "FTOLED.h` line at the top of your sketch and add a line above it,
 like so:
 
-    #define _FTOLED_Colors
+    #define FTOLED_NO_COLOUR_PRESETS
     #include "FTOLED.h"
 
-This causes none of the predefined colours to be included. (Of
-course, you won't be able to use those predefined colour names in your
-sketch any more, either).
+This causes none of the predefined colours to be included in the
+sketch. You won't be able to use those predefined colour
+names in your sketch any more, though.
 
 # More Drawing Operations
 
