@@ -31,28 +31,28 @@ Calling this method again (not recommended) will reset the display.
 
 ## Drawing Methods
 
-     setPixel(const byte x, const byte y, const Colour colour);
+     setPixel(const byte x, const byte y, const OLED_Colour colour);
 
 Set the colour of a single pixel at coordinates (x,y).
 
-     fillScreen(const Colour);
+     fillScreen(const OLED_Colour);
 
 Fills the screen with a single colour.
 
 ### Lines
 
-     drawLine( int x1, int y1, int x2, int y2, Colour colour );
+     drawLine( int x1, int y1, int x2, int y2, OLED_Colour colour );
 
 Draw a line, one pixel wide, from coordinates `(x1,y1)` to `(x2,y2)` in the chosen colour.
 
 ### Boxes (Rectangles)
 
-     drawBox( int x1, int y1, int x2, int y2, int edgeWidth, Colour colour);
+     drawBox( int x1, int y1, int x2, int y2, int edgeWidth, OLED_Colour colour);
 
 Draw an outline of a box (rectangle) with opposite corners at coordinates `(x1,y1)` and `(x2,y2)` The lines making up the box are `edgeWidth` pixels wide.
 
-     drawFilledBox( int x1, int y1, int x2, int y2, Colour fillColour)
-     drawFilledBox( int x1, int y1, int x2, int y2, Colour fillColour, int edgeWidth, Colour edgeColour)
+     drawFilledBox( int x1, int y1, int x2, int y2, OLED_Colour fillColour)
+     drawFilledBox( int x1, int y1, int x2, int y2, OLED_Colour fillColour, int edgeWidth, OLED_Colour edgeColour)
 
 Draw a filled box (rectangle) with opposite corners at coordinates `(x1,y1)` and `(x2,y2)`. The box will be drawn in `fillColour`.
 
@@ -64,11 +64,11 @@ The second form of this function optionally draws separate coloured lines around
 
 ### Circles
 
-    drawCircle( int xCenter, int yCenter, int radius, Colour colour)
+    drawCircle( int xCenter, int yCenter, int radius, OLED_Colour colour)
 
 Draw a one pixel wide outline of a circle, centered at coordinates `(xCenter, yCenter)` with the specified radius and colour.
 
-    drawFilledCircle( int xCenter, int yCenter, int radius, Colour fillColour)
+    drawFilledCircle( int xCenter, int yCenter, int radius, OLED_Colour fillColour)
 
 Draw a filled circle at the specified coordinates and with the specified radius and colour.
 
@@ -82,11 +82,11 @@ See [Displaying Text](Displaying-Text) for a full explanation of text rendering 
 
 Changes the currently selected font. See [Displaying Text](Displaying-Text) for details.
 
-    drawString(int x, int y, const char *bChars, Colour foreground, Colour background)
+    drawString(int x, int y, const char *bChars, OLED_Colour foreground, OLED_Colour background)
 
 Draw the specified string `bChars` starting at `(x,y)` (bottom-left corner) and using the specified foreground and background colours. See [Displaying Text](Displaying-Text) for details.
 
-    int drawChar(const int x, const int y, const char letter, const Colour colour, const Colour background)
+    int drawChar(const int x, const int y, const char letter, const OLED_Colour colour, const OLED_Colour background)
 
 Draw a single character `letter` at the specified coordinates, using the specified foreground and background colours and the currently selected font.
 

@@ -89,7 +89,7 @@ Let's start by drawing a line. The OLED display is 128x128, so let's
 draw a diagonal line from row 32 and column 32 (32,32) to row 96 and
 column 96 (96,96). The way to do this is the drawLine method:
 
-    void drawLine( int x1, int y1, int x2, int y2, Colour colour );
+    void drawLine( int x1, int y1, int x2, int y2, OLED_Colour colour );
 
 Where x1 and x2 are the column numbers, and y1 and y2 are the row
 numbers.
@@ -149,10 +149,10 @@ here's a full list:
 # Custom Colours
 
 Colours are defined via a custom data structure (struct) called
-"Colour" (you can also use "Color" interchangeably, if you're
+"OLED_Colour" (you can also use "OLED_Color" interchangeably, if you're
 American!)
 
-    const Colour FAVOURITE_GREEN = { 11, 60, 3 };
+    const OLED_Colour FAVOURITE_GREEN = { 11, 60, 3 };
 
 The three numbers in the curly braces are the red intensity (range
 0-31), green intensity (range 0-63) and blue intensity (range 0-31.)
@@ -160,10 +160,33 @@ The curly braces are shortcuts for filling in the fields of the
 structure, but you can also have colours stored in variables like
 this:
 
-    Colour my_green;
+    OLED_Colour my_green;
     my_green.red = 11;
     my_green.green = 60;
     my_green.blue = 3;
+
+# Colour Naming Collisions
+
+In older versions of the FTOLED library, OLED_Colour was simple called
+Colour. It was renamed to avoid collisions. If your sketch was designed
+or an older version and uses "Colour", you can either change the sketch or add a
+typedef near the top:
+
+    typedef OLED_Colour Colour;
+
+It is also possible for another library to collide on the colour names
+defined in FTOLED_Colours.h (for example, if another library also
+calls something `RED`). If you're getting errors because multiple
+libraries define the same colour names, look for the `#include
+"FTOLED.h` line at the top of your sketch and add a line above it,
+like so:
+
+    #define _FTOLED_Colors
+    #include "FTOLED.h"
+
+This causes none of the predefined colours to be included. (Of
+course, you won't be able to use those predefined colour names in your
+sketch any more, either).
 
 # More Drawing Operations
 
