@@ -33,7 +33,7 @@ your sketch (using the name as shown, with a .h extension.) ie:
 And then add a call to .selectFont() in the setup() section of your
 sketch, passing the name of the font you want:
 
-    oled.SelectFont(SystemFont5x7);
+    oled.selectFont(SystemFont5x7);
 
 It is possible to use multiple fonts in a single sketch, by calling
 SelectFont() to change the current font each time. See the
